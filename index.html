@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell" aria-label="Task manager">
+      <header class="header">
+        <div class="header-top">
+          <div>
+            <h1>Task Manager</h1>
+            <p>Organize your day with a simple, fast task tracker.</p>
+          </div>
+          <div class="header-actions">
+            <button
+              id="theme-toggle"
+              class="btn-split"
+              type="button"
+              aria-label="Toggle theme"
+            >
+              🌙
+            </button>
+            <button id="download-tasks" class="btn-secondary" type="button">
+              Download Tasks
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <section class="task-input-area" aria-label="Add new task">
+        <label for="task-input" class="visually-hidden">New task</label>
+        <input
+          id="task-input"
+          type="text"
+          placeholder="What needs to get done?"
+          autocomplete="off"
+        />
+
+        <label for="category-select" class="visually-hidden">Category</label>
+        <select id="category-select" aria-label="Category">
+          <option value="none" selected>Category (Optional)</option>
+          <option value="Work">Work</option>
+          <option value="Personal">Personal</option>
+          <option value="Shopping">Shopping</option>
+          <option value="Health">Health</option>
+        </select>
+
+        <label for="priority-select" class="visually-hidden">Priority</label>
+        <select id="priority-select" aria-label="Priority">
+          <option value="medium" selected>Medium priority</option>
+          <option value="high">High priority</option>
+          <option value="low">Low priority</option>
+        </select>
+
+        <label for="due-date" class="visually-hidden">Due date</label>
+        <input id="due-date" type="date" aria-label="Due date" />
+
+        <button id="add-task-btn" class="btn-primary">Add Task</button>
+      </section>
+
+      <section class="toolbar" aria-label="Task controls">
+        <span id="task-counter" aria-live="polite">0 tasks remaining</span>
+        <div class="filters" role="group" aria-label="Filter tasks">
+          <button
+            class="filter-btn active"
+            data-filter="all"
+            aria-pressed="true"
+          >
+            All
+          </button>
+          <button class="filter-btn" data-filter="active" aria-pressed="false">
+            Active
+          </button>
+          <button
+            class="filter-btn"
+            data-filter="completed"
+            aria-pressed="false"
+          >
+            Completed
+          </button>
+        </div>
+        <div
+          class="category-filters"
+          role="group"
+          aria-label="Filter by category"
+        >
+          <button
+            class="category-btn active"
+            data-category="all"
+            aria-pressed="true"
+          >
+            All
+          </button>
+          <button
+            class="category-btn"
+            data-category="Work"
+            aria-pressed="false"
+          >
+            Work
+          </button>
+          <button
+            class="category-btn"
+            data-category="Personal"
+            aria-pressed="false"
+          >
+            Personal
+          </button>
+          <button
+            class="category-btn"
+            data-category="Shopping"
+            aria-pressed="false"
+          >
+            Shopping
+          </button>
+          <button
+            class="category-btn"
+            data-category="Health"
+            aria-pressed="false"
+          >
+            Health
+          </button>
+        </div>
+        <button id="clear-completed" class="btn-link">Clear Completed</button>
+      </section>
+
+      <section class="search-bar" aria-label="Search tasks">
+        <div class="search-wrapper">
+          <label for="task-search" class="visually-hidden">Search tasks</label>
+          <input
+            id="task-search"
+            type="text"
+            placeholder="Search tasks..."
+            autocomplete="off"
+          />
+          <button
+            id="clear-search"
+            class="btn-search-clear"
+            aria-label="Clear search"
+            hidden
+          >
+            ×
+          </button>
+        </div>
+      </section>
+
+      <section
+        id="task-list-container"
+        class="task-list-container"
+        aria-label="Task list"
+      >
+        <ul id="task-list" class="task-list" aria-live="polite"></ul>
+        <div id="empty-state" class="empty-state" hidden>
+          <h2>Nothing to do yet</h2>
+          <p>
+            Use the input above to add your first task and make today
+            productive.
+          </p>
+        </div>
+        <div id="no-match-state" class="empty-state" hidden>
+          <h2>No matching tasks</h2>
+          <p>Try changing your search query or filter.</p>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p>Progress: <span id="progress">0%</span> complete</p>
+      </footer>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
